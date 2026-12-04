@@ -1,0 +1,60 @@
+name: Gold Trend Bot Giornaliero
+
+on:
+  schedule:
+    # 17:30 UTC dal lunedì al venerdì:
+    # equivale alle 18:30 CET (ora solare) e 19:30 CEST (ora legale),
+    # sempre dopo la chiusura di Borsa Italiana (17:30) per SGLD.MI.
+    - cron: "30 17 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      forza_report:
+        description: "Invia subito il riepilogo Telegram"
+        type: boolean
+        default: false
+
+# Obbligatorio per permettere il commit automatico di stato_bot.json
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-trend-bot
+  cancel-in-progress: false
+
+jobs:
+  run-gold-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Esegui gold_trend_bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORZA_REPORT: ${{ inputs.forza_report || 'false' }}
+        run: python gold_trend_bot.py
+
+      - name: Salva stato_bot.json se modificato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f stato_bot.json ]; then
+            git add -f stato_bot.json
+            if ! git diff --staged --quiet; then
+              git commit -m "Aggiornamento stato bot $(date +'%Y-%m-%d')"
+              git push
+            else
+              echo "Nessuna modifica a stato_bot.json, commit saltato."
+            fi
+          fi
