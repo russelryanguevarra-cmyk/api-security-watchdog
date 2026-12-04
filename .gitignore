@@ -1,25 +1,12 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
 .venv/
-venv/
+__pycache__/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
-
-# Credenziali locali
 .env
 .env.*
 !.env.example
-
-# Stato privato e risultati generati
-stato_bot.json
-backtest_gold_report.png
-backtest_trade_log.csv
-robustezza_parametri.csv
-
-# File locali
-*.log
-.DS_Store
-Thumbs.db
+*.py[cod]
+*.egg-info/
+# These files are intentionally committed by the scheduled workflow.
+# data/state.json
+# data/metrics_history.csv

@@ -1,0 +1,40 @@
+name: Watchdog
+on:
+  schedule:
+    - cron: "0 7,19 * * *"
+  workflow_dispatch:
+    inputs:
+      force_report:
+        description: Send weekly report now
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: api-security-watchdog
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run watchdog
+        run: python -m watchdog.main
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_REPORT: ${{ inputs.force_report || 'false' }}
+      - name: Commit state and live status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/state.json data/metrics_history.csv README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update watchdog state"
+            git push
+          fi

@@ -1,0 +1,9 @@
+{
+  "targets": [
+    {"name":"GitHub CPython repository","kind":"api","url":"https://api.github.com/repos/python/cpython","expected_status":200,"latency_warning_ms":2000,"contract":"github_repository"},
+    {"name":"Open-Meteo forecast","kind":"api","url":"https://api.open-meteo.com/v1/forecast?latitude=45.4642&longitude=9.19&current_weather=true","expected_status":200,"latency_warning_ms":2500,"contract":"open_meteo"},
+    {"name":"GitHub","kind":"domain","url":"https://github.com","latency_warning_ms":2000},
+    {"name":"Python.org","kind":"domain","url":"https://www.python.org","latency_warning_ms":2000},
+    {"name":"Project dependencies","kind":"dependencies","requirements":"requirements.txt"}
+  ]
+}
