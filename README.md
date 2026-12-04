@@ -49,7 +49,10 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-dev.txt
-python -m watchdog.main
+# PowerShell
+$env:PYTHONPATH = "src"; python -m watchdog.main
+# macOS/Linux
+PYTHONPATH=src python -m watchdog.main
 ```
 
 Set `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` to enable alerts. Set `FORCE_REPORT=true` to send the weekly summary outside its normal schedule. Checks use public read-only endpoints; never put credentials in `targets.json`.
