@@ -25,7 +25,7 @@
       "status": "OPEN"
     }
   },
-  "last_weekly_report": null,
+  "last_weekly_report": "2026-W49",
   "notified_cves": [
     "GHSA-gc5v-m9x4-r6x2",
     "PYSEC-2026-2275"
