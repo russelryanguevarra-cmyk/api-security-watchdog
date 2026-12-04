@@ -1,0 +1,9 @@
+{
+  "mese_corrente": "2026-12",
+  "capitale_inizio_mese": 500.0,
+  "capitale_simulato": 500.0,
+  "kill_switch_attivo": false,
+  "posizione": null,
+  "ultima_candela_elaborata": "2026-12-04",
+  "ultimo_report_settimanale": null
+}
