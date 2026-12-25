@@ -48,13 +48,13 @@
       "status": "RESOLVED"
     },
     "Project dependencies:cve": {
-      "last_alert_at": "2026-12-24T14:34:35.907132+00:00",
+      "last_alert_at": "2026-12-25T23:15:37.893186+00:00",
       "message": "2 new vulnerability finding(s)",
       "opened_at": "2026-12-04T22:48:50.285171+00:00",
       "status": "OPEN"
     },
     "Python.org:security_headers": {
-      "last_alert_at": "2026-12-24T14:34:35.625617+00:00",
+      "last_alert_at": "2026-12-25T23:15:37.537848+00:00",
       "message": "Missing headers: Content-Security-Policy, X-Content-Type-Options",
       "opened_at": "2026-12-04T22:48:50.284715+00:00",
       "status": "OPEN"
