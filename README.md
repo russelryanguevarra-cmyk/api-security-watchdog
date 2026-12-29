@@ -25,15 +25,15 @@ flowchart LR
 <!-- WATCHDOG_STATUS:START -->
 | Check | Status | Last run |
 |---|---|---|
-| GitHub CPython repository / uptime | OK | 2026-12-29 02:08 UTC |
-| GitHub CPython repository / contract | OK | 2026-12-29 02:08 UTC |
-| Open-Meteo forecast / uptime | OK | 2026-12-29 02:08 UTC |
-| Open-Meteo forecast / contract | OK | 2026-12-29 02:08 UTC |
-| GitHub / tls | OK | 2026-12-29 02:08 UTC |
-| GitHub / security_headers | CRITICAL | 2026-12-29 02:08 UTC |
-| Python.org / tls | OK | 2026-12-29 02:08 UTC |
-| Python.org / security_headers | WARNING | 2026-12-29 02:08 UTC |
-| Project dependencies / cve | CRITICAL | 2026-12-29 02:08 UTC |
+| GitHub CPython repository / uptime | OK | 2026-12-29 15:33 UTC |
+| GitHub CPython repository / contract | OK | 2026-12-29 15:33 UTC |
+| Open-Meteo forecast / uptime | OK | 2026-12-29 15:33 UTC |
+| Open-Meteo forecast / contract | OK | 2026-12-29 15:33 UTC |
+| GitHub / tls | OK | 2026-12-29 15:33 UTC |
+| GitHub / security_headers | CRITICAL | 2026-12-29 15:33 UTC |
+| Python.org / tls | OK | 2026-12-29 15:33 UTC |
+| Python.org / security_headers | WARNING | 2026-12-29 15:33 UTC |
+| Project dependencies / cve | CRITICAL | 2026-12-29 15:33 UTC |
 <!-- WATCHDOG_STATUS:END -->
 
 ## Design choices
