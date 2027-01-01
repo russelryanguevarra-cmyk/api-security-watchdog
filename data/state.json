@@ -48,19 +48,19 @@
       "status": "RESOLVED"
     },
     "Project dependencies:cve": {
-      "last_alert_at": "2026-12-31T00:15:12.181941+00:00",
+      "last_alert_at": "2027-01-01T15:30:14.438758+00:00",
       "message": "2 new vulnerability finding(s)",
       "opened_at": "2026-12-04T22:48:50.285171+00:00",
       "status": "OPEN"
     },
     "Python.org:security_headers": {
-      "last_alert_at": "2026-12-31T00:15:11.560143+00:00",
+      "last_alert_at": "2027-01-01T15:30:14.061891+00:00",
       "message": "Missing headers: Content-Security-Policy, X-Content-Type-Options",
       "opened_at": "2026-12-04T22:48:50.284715+00:00",
       "status": "OPEN"
     }
   },
-  "last_weekly_report": "2026-W52",
+  "last_weekly_report": "2026-W53",
   "notified_cves": [
     "GHSA-gc5v-m9x4-r6x2",
     "PYSEC-2026-2275"
